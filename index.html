@@ -1,375 +1,674 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Robin Khan — Real Estate Growth Support</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --ink:#152238;
-    --ink-soft:#4b5a71;
-    --paper:#ffffff;
-    --paper-warm:#efeee8;
-    --brass:#b4863b;
-    --brass-deep:#7d5a22;
-    --line:#dedcd3;
-    --serif:'Fraunces', Georgia, serif;
-    --sans:'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth; scroll-padding-top:env(safe-area-inset-top,0px);}
-  body{
-    margin:0; background:var(--paper); color:var(--ink);
-    font-family:var(--sans); line-height:1.5;
-    padding-top:env(safe-area-inset-top,0px);
-    padding-bottom:env(safe-area-inset-bottom,0px);
-    -webkit-font-smoothing:antialiased;
-  }
-  img{max-width:100%; display:block;}
-  a{color:inherit;}
-  .wrap{max-width:1080px; margin:0 auto; padding:0 28px;}
-  .visually-hidden{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0);}
-  a:focus-visible, button:focus-visible{outline:2px solid var(--brass); outline-offset:3px;}
-
-  /* Nav */
-  header.site{
-    position:sticky; top:0; z-index:10; background:rgba(255,255,255,.92);
-    backdrop-filter:blur(6px); border-bottom:1px solid var(--line);
-  }
-  nav{display:flex; align-items:center; justify-content:space-between; padding:18px 28px; max-width:1080px; margin:0 auto;}
-  .brand{font-family:var(--serif); font-weight:600; font-size:1.15rem; letter-spacing:.01em; text-decoration:none;}
-  .navlinks{display:flex; gap:28px; font-size:.92rem; font-weight:500;}
-  .navlinks a{text-decoration:none; color:var(--ink-soft); transition:color .15s;}
-  .navlinks a:hover{color:var(--ink);}
-  @media (max-width:640px){ .navlinks{display:none;} }
-
-  /* Hero */
-  .hero{padding:88px 0 64px;}
-  .hero-grid{display:grid; grid-template-columns:1.5fr 1fr; gap:56px; align-items:end;}
-  @media (max-width:800px){ .hero-grid{grid-template-columns:1fr;} }
-  .eyebrow{color:var(--brass-deep); font-weight:600; font-size:.9rem; margin:0 0 18px;}
-  h1{
-    font-family:var(--serif); font-weight:600; font-size:clamp(2.3rem,5vw,3.6rem);
-    line-height:1.08; margin:0 0 22px; max-width:15ch;
-  }
-  .hero-sub{font-size:1.08rem; color:var(--ink-soft); max-width:46ch; margin:0 0 30px;}
-  .cta-row{display:flex; gap:16px; flex-wrap:wrap;}
-  .btn{
-    display:inline-block; padding:13px 26px; border-radius:2px; font-weight:600;
-    font-size:.95rem; text-decoration:none; transition:transform .15s, box-shadow .15s;
-  }
-  .btn-primary{background:var(--ink); color:#fff;}
-  .btn-primary:hover{transform:translateY(-1px); box-shadow:0 6px 18px rgba(21,34,56,.25);}
-  .btn-ghost{border:1px solid var(--ink); color:var(--ink);}
-  .btn-ghost:hover{background:var(--ink); color:#fff;}
-  .hero-card{
-    border:1px solid var(--line); padding:26px; font-size:.9rem; color:var(--ink-soft);
-  }
-  .hero-card p{margin:0 0 10px;}
-  .hero-card strong{color:var(--ink);}
-
-  /* Stat strip */
-  .stats{background:var(--ink); color:#fff; padding:40px 0;}
-  .stats-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px; text-align:center;}
-  @media (max-width:640px){ .stats-grid{grid-template-columns:1fr;} }
-  .stat-num{font-family:var(--serif); font-size:2.4rem; color:var(--brass); font-weight:600;}
-  .stat-label{font-size:.88rem; color:#c7cedb; margin-top:4px;}
-
-  section{padding:80px 0;}
-  .section-head{max-width:52ch; margin:0 0 42px;}
-  .section-head h2{font-family:var(--serif); font-weight:600; font-size:clamp(1.6rem,3vw,2.2rem); margin:0 0 12px;}
-  .section-head p{color:var(--ink-soft); margin:0;}
-
-  /* Services */
-  .services{background:var(--paper-warm);}
-  .service-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
-  @media (max-width:800px){ .service-grid{grid-template-columns:1fr;} }
-  .service{background:var(--paper-warm); padding:32px;}
-  .service h3{font-family:var(--serif); font-size:1.2rem; margin:0 0 10px;}
-  .service p{color:var(--ink-soft); font-size:.94rem; margin:0 0 14px;}
-  .taglist{list-style:none; margin:0; padding:0; font-size:.85rem; color:var(--ink-soft);}
-  .taglist li{padding:5px 0; border-top:1px solid var(--line);}
-  .taglist li:first-child{border-top:none;}
-
-  /* Platforms */
-  .platform-row{display:flex; flex-wrap:wrap; gap:10px 14px; font-size:.92rem; color:var(--ink-soft);}
-  .platform-row span{border:1px solid var(--line); padding:7px 14px;}
-
-  /* Process */
-  .process-list{border-top:1px solid var(--line);}
-  .process-item{
-    display:grid; grid-template-columns:64px 200px 1fr; gap:20px; align-items:baseline;
-    padding:22px 0; border-bottom:1px solid var(--line);
-  }
-  @media (max-width:700px){ .process-item{grid-template-columns:40px 1fr; grid-template-areas:"n t" ". d";} }
-  .process-num{font-family:var(--serif); color:var(--brass); font-size:1.1rem;}
-  .process-title{font-weight:600; letter-spacing:.02em;}
-  .process-desc{color:var(--ink-soft); font-size:.95rem;}
-
-  /* Brokerages */
-  .broker-row{
-    display:flex; flex-wrap:wrap; gap:14px 34px; font-family:var(--serif); font-size:1.1rem; color:var(--ink-soft);
-  }
-
-  /* CTA / contact */
-  .contact{background:var(--ink); color:#fff;}
-  .contact .section-head h2{color:#fff;}
-  .contact .section-head p{color:#c7cedb;}
-  .contact-grid{display:grid; grid-template-columns:1.2fr 1fr; gap:48px;}
-  @media (max-width:800px){ .contact-grid{grid-template-columns:1fr;} }
-  .contact p{color:#dfe3ea; max-width:48ch;}
-  .contact-info{border:1px solid #33425c; padding:28px; font-size:.95rem;}
-  .contact-info div{padding:10px 0; border-top:1px solid #33425c;}
-  .contact-info div:first-child{border-top:none; padding-top:0;}
-  .contact-info small{display:block; color:#94a2b8; margin-bottom:3px;}
-  .contact-info a{color:var(--brass); text-decoration:none; font-weight:600;}
-
-  /* Packages */
-  .pricing-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
-  @media (max-width:800px){ .pricing-grid{grid-template-columns:1fr;} }
-  .price-card{
-    border:1px solid var(--line); background:var(--paper); padding:32px 28px;
-    display:flex; flex-direction:column;
-  }
-  .price-card.featured{
-    border-color:var(--ink); box-shadow:0 14px 34px rgba(21,34,56,.12); position:relative;
-  }
-  .price-badge{
-    position:absolute; top:-13px; left:28px; background:var(--brass); color:#fff;
-    font-size:.72rem; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
-    padding:4px 12px;
-  }
-  .price-card h3{font-family:var(--serif); font-size:1.25rem; margin:0 0 6px;}
-  .price-card .price-tag{
-    font-family:var(--serif); font-size:2.1rem; font-weight:600; color:var(--brass-deep); margin:6px 0 4px;
-  }
-  .price-card .price-tag span{font-family:var(--sans); font-size:.85rem; font-weight:500; color:var(--ink-soft);}
-  .price-card .price-note{font-size:.85rem; color:var(--ink-soft); margin:0 0 22px;}
-  .price-list{list-style:none; margin:0 0 26px; padding:0; font-size:.92rem; flex-grow:1;}
-  .price-list li{padding:8px 0; border-top:1px solid var(--line); display:flex; gap:9px;}
-  .price-list li:first-child{border-top:none;}
-  .price-list li::before{content:"✓"; color:var(--brass-deep); font-weight:700; flex-shrink:0;}
-  .price-card .btn{text-align:center;}
-
-  footer{padding:26px 0; font-size:.82rem; color:var(--ink-soft); border-top:1px solid var(--line);}
-  .foot-row{display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agentassistva | Dedicated Real Estate Virtual Assistant Teams</title>
+    <meta name="description" content="Reliable offshore real estate virtual assistant teams for US agents, brokers, investors, and property managers. 9+ years experience and 15,000+ appointments set.">
+    
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#080D1A',
+                            900: '#0F172A',
+                            800: '#1E293B',
+                            700: '#334155',
+                        },
+                        gold: {
+                            400: '#FBBF24',
+                            500: '#F59E0B',
+                            600: '#D97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
 </head>
-<body>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-amber-500 selection:text-white">
 
-<header class="site">
-  <nav>
-    <a class="brand" href="#top">Robin Khan</a>
-    <div class="navlinks">
-      <a href="#services">Services</a>
-      <a href="#process">Process</a>
-      <a href="#platforms">Platforms</a>
-      <a href="#packages">Packages</a>
-      <a href="#contact">Contact</a>
-    </div>
-  </nav>
-</header>
+    <!-- =====================================================================
+         NAVIGATION BAR
+         ===================================================================== -->
+    <header class="sticky top-0 z-50 bg-navy-900/95 backdrop-blur-md border-b border-slate-800 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-navy-950 font-bold text-xl shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-building-shield"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-xl tracking-tight text-white">Agent<span class="text-amber-400">assistva</span></span>
+                        <span class="block text-[10px] uppercase tracking-widest text-slate-400 font-medium">Real Estate Operations</span>
+                    </div>
+                </a>
 
-<main id="top">
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="eyebrow">Real estate growth support</p>
-        <h1>Pipelines don't leak from a lack of leads. They leak from a lack of follow-up.</h1>
-        <p class="hero-sub">I'm Robin — a backend growth partner for busy agents and teams. I run the prospecting, the CRM discipline, and the follow-up systems, so you can spend your time on showings, negotiations, and closings.</p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="mailto:shahnewajkhanrobin@gmail.com">Start a conversation</a>
-          <a class="btn btn-ghost" href="#services">See what I handle</a>
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
+                    <a href="#why-us" class="hover:text-amber-400 transition-colors">Why Us</a>
+                    <a href="#services" class="hover:text-amber-400 transition-colors">Services</a>
+                    <a href="#pricing" class="hover:text-amber-400 transition-colors">Packages</a>
+                    <a href="#contact" class="hover:text-amber-400 transition-colors">Contact</a>
+                </nav>
+
+                <!-- Desktop CTA Button -->
+                <div class="hidden md:flex items-center">
+                    <a href="#contact" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-950 font-semibold text-sm transition-all shadow-lg shadow-amber-500/20 hover:-translate-y-0.5">
+                        Book a Strategy Call
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-navy-800 focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
         </div>
-      </div>
-      <div class="hero-card">
-        <p><strong>3.5+ years</strong> supporting U.S. real estate professionals</p>
-        <p><strong>2,500+</strong> qualified appointments secured</p>
-        <p><strong>Multi-market</strong> experience across U.S. real estate and lead types</p>
-      </div>
-    </div>
-  </section>
 
-  <section class="stats">
-    <div class="wrap stats-grid">
-      <div><div class="stat-num">3.5+</div><div class="stat-label">Years specialized experience</div></div>
-      <div><div class="stat-num">2,500+</div><div class="stat-label">Qualified appointments secured</div></div>
-      <div><div class="stat-num">2+</div><div class="stat-label">Years hands-on CRM experience</div></div>
-    </div>
-  </section>
-
-  <section class="services" id="services">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>What I handle behind the scenes</h2>
-        <p>Support built around your business — not a generic script.</p>
-      </div>
-      <div class="service-grid">
-        <div class="service">
-          <h3>Prospecting &amp; cold calling</h3>
-          <p>Structured conversations with a conversion goal, not just dialing.</p>
-          <ul class="taglist">
-            <li>Owner &amp; investor outreach</li>
-            <li>Local farming / geo-circle calling</li>
-            <li>Expired, canceled &amp; FSBO listings</li>
-            <li>Pre-foreclosure prospects</li>
-            <li>Buyer calling &amp; broker recruiting</li>
-          </ul>
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-navy-900 border-b border-slate-800 px-4 pt-2 pb-6 space-y-3">
+            <a href="#why-us" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-navy-800 hover:text-amber-400">Why Us</a>
+            <a href="#services" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-navy-800 hover:text-amber-400">Services</a>
+            <a href="#pricing" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-navy-800 hover:text-amber-400">Packages</a>
+            <a href="#contact" class="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-navy-800 hover:text-amber-400">Contact</a>
+            <a href="#contact" class="block w-full text-center mt-4 px-5 py-3 rounded-xl bg-amber-500 text-navy-950 font-bold text-base">
+                Book a Strategy Call
+            </a>
         </div>
-        <div class="service">
-          <h3>CRM management</h3>
-          <p>Turning your database into a working pipeline, not a filing cabinet.</p>
-          <ul class="taglist">
-            <li>Daily / weekly / monthly follow-up</li>
-            <li>Call logging, tagging &amp; segmentation</li>
-            <li>Nurture sequences &amp; reactivation</li>
-            <li>Database cleaning &amp; lead assignment</li>
-            <li>Skip tracing for hard-to-reach leads</li>
-          </ul>
+    </header>
+
+    <!-- =====================================================================
+         HERO SECTION
+         ===================================================================== -->
+    <section class="relative bg-navy-900 text-white overflow-hidden pt-16 pb-24 lg:pt-24 lg:pb-32">
+        <!-- Subtle Background Decorative Elements -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-amber-500 blur-3xl"></div>
+            <div class="absolute bottom-0 left-10 w-80 h-80 rounded-full bg-blue-500 blur-3xl"></div>
         </div>
-        <div class="service">
-          <h3>Marketing &amp; admin</h3>
-          <p>The materials and day-to-day tasks that keep a pipeline visible.</p>
-          <ul class="taglist">
-            <li>Listing &amp; open-house flyers</li>
-            <li>Social media content &amp; scheduling</li>
-            <li>Market update posts</li>
-            <li>Buyer search &amp; alert setup</li>
-            <li>General VA / admin support</li>
-          </ul>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center">
+                <!-- Trust Pill -->
+                <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-navy-800 border border-slate-700 text-amber-400 text-xs sm:text-sm font-semibold mb-6">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span>Dedicated Support for US Agents, Brokers, Investors & Property Managers</span>
+                </div>
+
+                <!-- Main Headline -->
+                <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-tight mb-6">
+                    Reliable Offshore Real Estate Support That <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-amber-500">Scales With Your Business</span>
+                </h1>
+
+                <!-- Subheadline -->
+                <p class="text-lg sm:text-xl text-slate-300 leading-relaxed mb-10">
+                    Managing a real estate business involves more than just working with clients and closing deals. Let our experienced virtual assistant team handle your cold calling, CRM, transactions, rental properties, and investor pipelines—so you can focus on revenue.
+                </p>
+
+                <!-- CTA Buttons -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#pricing" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-950 font-bold text-base transition-all shadow-xl shadow-amber-500/20 hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                        <span>View Service Packages</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="#contact" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-navy-800 hover:bg-navy-700 border border-slate-700 text-white font-semibold text-base transition-all flex items-center justify-center gap-2">
+                        <i class="fa-regular fa-calendar-check text-amber-400"></i>
+                        <span>Book a Free Consultation</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Key Metrics Banner -->
+            <div class="mt-16 lg:mt-20 grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                <div class="bg-navy-800/80 backdrop-blur border border-slate-700/80 rounded-2xl p-6 text-center shadow-xl">
+                    <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <div class="font-display font-extrabold text-3xl sm:text-4xl text-white mb-1">9+ Years</div>
+                    <div class="text-sm font-medium text-slate-400">US Real Estate BPO Experience</div>
+                </div>
+
+                <div class="bg-navy-800/80 backdrop-blur border border-slate-700/80 rounded-2xl p-6 text-center shadow-xl">
+                    <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-handshake"></i>
+                    </div>
+                    <div class="font-display font-extrabold text-3xl sm:text-4xl text-white mb-1">15,000+</div>
+                    <div class="text-sm font-medium text-slate-400">Appointments & Qualified Leads Set by Our Team</div>
+                </div>
+
+                <div class="bg-navy-800/80 backdrop-blur border border-slate-700/80 rounded-2xl p-6 text-center shadow-xl">
+                    <div class="w-12 h-12 mx-auto mb-3 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-xl">
+                        <i class="fa-solid fa-users-gear"></i>
+                    </div>
+                    <div class="font-display font-extrabold text-3xl sm:text-4xl text-white mb-1">100%</div>
+                    <div class="text-sm font-medium text-slate-400">US Real Estate & Investor Workflow Trained</div>
+                </div>
+            </div>
         </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="platforms">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Comfortable in your CRM</h2>
-        <p>I adapt to the systems you already run on.</p>
-      </div>
-      <div class="platform-row">
-        <span>Follow Up Boss</span><span>Lofty</span><span>Top Producer</span><span>Vulcan7</span>
-        <span>Espresso Agent</span><span>Vortex</span><span>Chime</span><span>Archagent</span>
-      </div>
-    </div>
-  </section>
+    <!-- =====================================================================
+         ABOUT / AGENCY ADVANTAGE SECTION
+         ===================================================================== -->
+    <section id="why-us" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Column: Narrative -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-block px-3.5 py-1 rounded-lg bg-amber-100 text-amber-800 font-semibold text-xs uppercase tracking-wider">
+                        Why Agentassistva
+                    </div>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy-900 leading-tight">
+                        From Proven Individual Expertise to a Full-Scale Real Estate Support Agency
+                    </h2>
+                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+                        Handling leads, updating CRM records, coordinating transactions, and managing daily administrative tasks can take up a significant amount of time—pulling you away from client negotiations and deal-making.
+                    </p>
+                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+                        With <strong>9+ years of experience</strong> supporting US-based real estate professionals through the BPO industry, <strong>Agentassistva</strong> brings a vetted team of trained virtual assistants who understand US real estate workflows, compliance, and the importance of dependable client communication. Having collectively delivered <strong>over 15,000+ appointments and qualified opportunities</strong>, we give you the bandwidth of an entire back-office team at a fraction of local hiring costs.
+                    </p>
 
-  <section class="services" id="process">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>How we'll work together</h2>
-        <p>A simple backend system that keeps prospecting and follow-up moving.</p>
-      </div>
-      <div class="process-list">
-        <div class="process-item"><span class="process-num">01</span><span class="process-title">Target</span><span class="process-desc">Define the property, owner, or buyer profile worth pursuing.</span></div>
-        <div class="process-item"><span class="process-num">02</span><span class="process-title">Reach</span><span class="process-desc">Cold call, follow up, and qualify seller, buyer, or investor intent.</span></div>
-        <div class="process-item"><span class="process-num">03</span><span class="process-title">Organise</span><span class="process-desc">CRM updates, tagging, pipeline stages, and action plans.</span></div>
-        <div class="process-item"><span class="process-num">04</span><span class="process-title">Nurture</span><span class="process-desc">Automated and manual follow-up until a lead is ready to talk.</span></div>
-        <div class="process-item"><span class="process-num">05</span><span class="process-title">Book</span><span class="process-desc">Turn qualified conversations into confirmed appointments.</span></div>
-      </div>
-    </div>
-  </section>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+                        <div class="flex items-start space-x-3">
+                            <div class="mt-1 w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center flex-shrink-0 text-xs">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-navy-900 text-sm">Reduced Operational Workload</h4>
+                                <p class="text-slate-500 text-xs mt-0.5">Delegate repetitive admin, dialing, and data entry immediately.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="mt-1 w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center flex-shrink-0 text-xs">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-navy-900 text-sm">US Time-Zone Aligned</h4>
+                                <p class="text-slate-500 text-xs mt-0.5">Seamless live coverage across EST, CST, MST, and PST hours.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="mt-1 w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center flex-shrink-0 text-xs">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-navy-900 text-sm">Multi-Niche Readiness</h4>
+                                <p class="text-slate-500 text-xs mt-0.5">Tailored for retail agents, wholesalers, cash buyers & landlords.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <div class="mt-1 w-6 h-6 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center flex-shrink-0 text-xs">
+                                <i class="fa-solid fa-check"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-navy-900 text-sm">Zero Overhead Hassle</h4>
+                                <p class="text-slate-500 text-xs mt-0.5">Transparent hourly rates with managed quality assurance.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-  <section id="brokerages">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Experience across brands</h2>
-        <p>I've supported agents and teams associated with:</p>
-      </div>
-      <div class="broker-row">
-        <span>Keller Williams</span><span>Coldwell Banker</span><span>eXp Realty</span><span>RE/MAX</span><span>and more</span>
-      </div>
-    </div>
-  </section>
+                <!-- Right Column: Visual Feature Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-navy-900 text-white rounded-3xl p-8 shadow-2xl border border-slate-800 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-amber-500/10 rounded-bl-full"></div>
+                        <h3 class="font-display font-bold text-xl mb-6 flex items-center gap-2">
+                            <i class="fa-solid fa-chart-line text-amber-400"></i>
+                            <span>How Our Team Supports Your Growth</span>
+                        </h3>
+                        
+                        <div class="space-y-5">
+                            <div class="p-4 rounded-2xl bg-navy-800/90 border border-slate-700/70">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Step 01</span>
+                                    <span class="text-xs text-slate-400">Prospecting & Intake</span>
+                                </div>
+                                <p class="text-sm text-slate-200 font-medium">We cold call, follow up with inbound leads, and pre-qualify motivated sellers, buyers, or tenants.</p>
+                            </div>
 
-  <section id="markets">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Markets I've worked</h2>
-        <p>Direct prospecting and CRM experience across these U.S. states.</p>
-      </div>
-      <div class="platform-row">
-        <span>Florida</span><span>Ohio</span><span>California</span><span>Georgia</span>
-        <span>Texas</span><span>Tennessee</span><span>New York</span><span>and more</span>
-      </div>
-    </div>
-  </section>
+                            <div class="p-4 rounded-2xl bg-navy-800/90 border border-slate-700/70">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Step 02</span>
+                                    <span class="text-xs text-slate-400">CRM & Pipeline Hygiene</span>
+                                </div>
+                                <p class="text-sm text-slate-200 font-medium">Every note, tag, drip campaign, and calendar appointment is logged accurately in your CRM.</p>
+                            </div>
 
-  <section class="services" id="packages">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Packages</h2>
-        <p>Simple, hourly pricing — start small or go all-in on a full growth system.</p>
-      </div>
-      <div class="pricing-grid">
-        <div class="price-card">
-          <h3>Starter</h3>
-          <div class="price-tag">$6<span>/ hour</span></div>
-          <p class="price-note">For agents who just need consistent dialing.</p>
-          <ul class="price-list">
-            <li>Cold calling &amp; prospecting</li>
-            <li>Owner, investor &amp; buyer outreach</li>
-            <li>Call notes shared after each session</li>
-          </ul>
-          <a class="btn btn-ghost" href="mailto:shahnewajkhanrobin@gmail.com">Get started</a>
+                            <div class="p-4 rounded-2xl bg-navy-800/90 border border-slate-700/70">
+                                <div class="flex justify-between items-center mb-1">
+                                    <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Step 03</span>
+                                    <span class="text-xs text-slate-400">Closing & Asset Operations</span>
+                                </div>
+                                <p class="text-sm text-slate-200 font-medium">From MLS listings and transaction coordination to investor dispositions and rental management.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div class="price-card featured">
-          <span class="price-badge">Most popular</span>
-          <h3>Standard</h3>
-          <div class="price-tag">$8<span>/ hour</span></div>
-          <p class="price-note">Calling plus the CRM discipline to back it up.</p>
-          <ul class="price-list">
-            <li>Everything in Starter</li>
-            <li>CRM management &amp; database cleanup</li>
-            <li>Structured follow-up sequences</li>
-            <li>Lead qualification &amp; tagging</li>
-          </ul>
-          <a class="btn btn-primary" href="mailto:shahnewajkhanrobin@gmail.com">Get started</a>
-        </div>
-        <div class="price-card">
-          <h3>Premium</h3>
-          <div class="price-tag">$10<span>/ hour</span></div>
-          <p class="price-note">A full backend growth &amp; marketing partner.</p>
-          <ul class="price-list">
-            <li>Everything in Standard</li>
-            <li>Social media management &amp; content scheduling</li>
-            <li>Flyer &amp; listing/open-house marketing</li>
-            <li>Market update posts &amp; branding support</li>
-          </ul>
-          <a class="btn btn-ghost" href="mailto:shahnewajkhanrobin@gmail.com">Get started</a>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="contact" id="contact">
-    <div class="wrap contact-grid">
-      <div>
-        <div class="section-head">
-          <h2>Let's build your next growth system</h2>
+    <!-- =====================================================================
+         COMPREHENSIVE SERVICES SECTION
+         ===================================================================== -->
+    <section id="services" class="py-20 lg:py-28 bg-slate-50 border-t border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <div class="inline-block px-3.5 py-1 rounded-lg bg-navy-900 text-amber-400 font-semibold text-xs uppercase tracking-wider mb-3">
+                    End-to-End Capabilities
+                </div>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy-900 mb-4">
+                    Comprehensive Real Estate Virtual Assistant Services
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg">
+                    Whether you run a high-producing brokerage team, wholesale off-market properties, or manage a growing rental portfolio, we have dedicated specialists ready to plug into your systems.
+                </p>
+            </div>
+
+            <!-- 8 Service Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Service 1: Cold Calling -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-600 flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-navy-900 mb-2">Cold Calling & Outbound</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Targeted outbound dialing for FSBOs, expired listings, circle prospecting, absentee owners, and motivated seller lists with clear qualification notes.
+                    </p>
+                </div>
+
+                <!-- Service 2: Lead Management -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-blue-500/10 text-blue-600 flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-filter-circle-dollar"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-navy-900 mb-2">Lead Management & Follow-Ups</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Rapid speed-to-lead responses via phone, SMS, and email, ensuring no warm prospect slips through the cracks before booking on your calendar.
+                    </p>
+                </div>
+
+                <!-- Service 3: CRM & Database -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-600 flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-database"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-navy-900 mb-2">CRM & Database Management</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Daily pipeline updates, contact tagging, segmentation, and automated drip setup across Follow Up Boss, KVCore, Podio, GoHighLevel, and more.
+                    </p>
+                </div>
+
+                <!-- Service 4: Email, Calendar & Admin -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-slate-500/10 text-slate-700 flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-calendar-days"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-navy-900 mb-2">Email, Calendar & General Admin</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Inbox zero management, showing & consultation scheduling, document preparation, and day-to-day back-office administrative organization.
+                    </p>
+                </div>
+
+                <!-- Service 5: Listing Management -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-house-circle-check"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-navy-900 mb-2">Listing Management & Updates</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        MLS input drafts, property description formatting, photo uploads, price adjustments, status updates, and syndication checks across portals.
+                    </p>
+                </div>
+
+                <!-- Service 6: Transaction Coordination -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-purple-500/10 text-purple-600 flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-file-signature"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-navy-900 mb-2">Transaction Coordination Support</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Contract-to-close milestone tracking, compliance checklist audits, and seamless communication with title companies, lenders, inspectors, and clients.
+                    </p>
+                </div>
+
+                <!-- Service 7: Rental Property Management -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-cyan-500/10 text-cyan-600 flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-key"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-navy-900 mb-2">Rental Property Support</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Tenant inquiry screening, showing coordination, lease renewal tracking, vendor dispatch for maintenance requests, and AppFolio/Buildium updates.
+                    </p>
+                </div>
+
+                <!-- Service 8: Cash Buyers & Investor Operations -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-rose-500/10 text-rose-600 flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-sack-dollar"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-navy-900 mb-2">Cash Buyers & Investor Support</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Distressed property list pulling, skip-tracing coordination, comping assistance, cash buyer list building, and JV/disposition outreach support.
+                    </p>
+                </div>
+            </div>
         </div>
-        <p>Looking to increase listing appointments, improve lead conversion, organise your CRM, or expand into investment markets? Let's talk about where your pipeline is leaking — and how I can support the backend.</p>
-      </div>
-      <div class="contact-info">
-        <div><small>Email</small><a href="mailto:shahnewajkhanrobin@gmail.com">shahnewajkhanrobin@gmail.com</a></div>
-        <div><small>WhatsApp</small><a href="https://wa.me/8801771842722">+880 1771-842722</a></div>
-        <div><small>Based in</small>Remote — supporting U.S. real estate teams</div>
-        <div><small>Focus</small>Cold calling · CRM · Lead generation · Marketing</div>
-      </div>
-    </div>
-  </section>
-</main>
+    </section>
 
-<footer>
-  <div class="wrap foot-row">
-    <span>Robin Khan — Real Estate Growth Support</span>
-    <span>Cold Calling · CRM · Lead Generation · Marketing Systems</span>
-  </div>
-</footer>
+    <!-- =====================================================================
+         PRICING / PACKAGES SECTION (2 MERGED TIERS: $6 & $8)
+         ===================================================================== -->
+    <section id="pricing" class="py-20 lg:py-28 bg-white border-t border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <div class="inline-block px-3.5 py-1 rounded-lg bg-amber-100 text-amber-800 font-semibold text-xs uppercase tracking-wider mb-3">
+                    Simple, Transparent Pricing
+                </div>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy-900 mb-4">
+                    Flexible Hourly Packages Built for ROI
+                </h2>
+                <p class="text-slate-600 text-base sm:text-lg">
+                    No hidden setup fees or bloated agency markups. Choose the operational tier that matches your current deal volume and scale up anytime.
+                </p>
+            </div>
 
+            <!-- Two Package Cards -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto items-stretch">
+                
+                <!-- TIER 1: STANDARD SUPPORT PACKAGE ($6/hr) -->
+                <div class="bg-slate-50 rounded-3xl p-8 sm:p-10 border border-slate-200 shadow-lg flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Core Operations & Calling</span>
+                                <h3 class="font-display font-extrabold text-2xl text-navy-900 mt-1">Standard Support</h3>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-slate-200 text-slate-700 text-xs font-semibold">Agents & Teams</span>
+                        </div>
+
+                        <p class="text-slate-600 text-sm mb-6">
+                            Merges cold calling and daily administrative execution into one streamlined package—covering CRM, lead follow-ups, listings, transactions, email/calendar, general admin, and cold calling.
+                        </p>
+
+                        <div class="flex items-baseline gap-1 pb-6 mb-6 border-b border-slate-200">
+                            <span class="font-display font-extrabold text-5xl text-navy-900">$6</span>
+                            <span class="text-slate-500 font-medium">/ hour USD</span>
+                        </div>
+
+                        <ul class="space-y-3.5 text-sm text-slate-700 mb-8">
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-emerald-600 mt-0.5 text-base"></i>
+                                <span><strong>Cold Calling & Lead Management:</strong> Outbound prospecting, speed-to-lead responses, and consistent follow-ups</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-emerald-600 mt-0.5 text-base"></i>
+                                <span><strong>CRM & Database Management:</strong> Daily record updates, pipeline organization, and follow-up tracking</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-emerald-600 mt-0.5 text-base"></i>
+                                <span><strong>Listing & Transaction Coordination Support:</strong> Listing updates and contract-to-close administrative follow-through</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-emerald-600 mt-0.5 text-base"></i>
+                                <span><strong>Email, Calendar & General Admin:</strong> Inbox organization, scheduling, and reliable day-to-day back-office support</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <a href="#contact" onclick="selectPackage('Standard Support ($6/hr)')" class="w-full py-4 px-6 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-center text-sm sm:text-base transition-all shadow-md">
+                        Select Standard Support ($6/hr)
+                    </a>
+                </div>
+
+                <!-- TIER 2: FULL INVESTOR & OPERATIONS SUPPORT PACKAGE ($8/hr) -->
+                <div class="bg-navy-900 text-white rounded-3xl p-8 sm:p-10 border-2 border-amber-500 shadow-2xl relative flex flex-col justify-between">
+                    <!-- Most Popular Ribbon -->
+                    <div class="absolute -top-4 right-8 px-4 py-1 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 text-navy-950 font-extrabold text-xs uppercase tracking-wider shadow-lg">
+                        Everything + Investors & Rentals
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-amber-400">End-to-End Agency Support</span>
+                                <h3 class="font-display font-extrabold text-2xl text-white mt-1">Full Investor & Operations Support</h3>
+                            </div>
+                        </div>
+
+                        <p class="text-slate-300 text-sm mb-6">
+                            Includes everything in Standard Support at $6/hr plus dedicated rental property management support, cash buyers work, and full investor workflows.
+                        </p>
+
+                        <div class="flex items-baseline gap-1 pb-6 mb-6 border-b border-slate-800">
+                            <span class="font-display font-extrabold text-5xl text-amber-400">$8</span>
+                            <span class="text-slate-400 font-medium">/ hour USD</span>
+                        </div>
+
+                        <div class="mb-4 inline-block px-3 py-1 rounded-lg bg-navy-800 text-amber-300 text-xs font-semibold">
+                            Everything in Standard ($6/hr) PLUS:
+                        </div>
+
+                        <ul class="space-y-3.5 text-sm text-slate-200 mb-8">
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-amber-400 mt-0.5 text-base"></i>
+                                <span><strong>All Standard Support Capabilities:</strong> Cold calling, CRM/database, lead follow-ups, listings, transaction coordination, email/calendar & general admin</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-amber-400 mt-0.5 text-base"></i>
+                                <span><strong>Rental Property Management Support:</strong> Tenant inquiries, showing scheduling, lease/renewal tracking & maintenance coordination</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-amber-400 mt-0.5 text-base"></i>
+                                <span><strong>Cash Buyers Work & Outreach:</strong> Cash buyer list building, buyer criteria matching, updates & disposition outreach</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-amber-400 mt-0.5 text-base"></i>
+                                <span><strong>Dedicated Investor Workflows:</strong> Motivated seller/investor pipeline tracking, comp/lead prep & deal coordination</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <a href="#contact" onclick="selectPackage('Full Investor & Operations Support ($8/hr)')" class="w-full py-4 px-6 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-950 font-extrabold text-center text-sm sm:text-base transition-all shadow-lg shadow-amber-500/25">
+                        Select Full Investor & Operations ($8/hr)
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         CONTACT / STRATEGY CALL SECTION
+         ===================================================================== -->
+    <section id="contact" class="py-20 lg:py-28 bg-slate-900 text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Left Column: Direct Info -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="inline-block px-3.5 py-1 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-400 font-semibold text-xs uppercase tracking-wider">
+                        Start Scaling Today
+                    </div>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl leading-tight">
+                        Ready to Delegate Your Daily Real Estate Operations?
+                    </h2>
+                    <p class="text-slate-300 text-base leading-relaxed">
+                        Tell us a bit about your business, current CRM, and the tasks taking up most of your day. Our team will match you with a dedicated, US-trained real estate virtual assistant.
+                    </p>
+
+                    <div class="space-y-4 pt-4">
+                        <div class="flex items-center space-x-4 p-4 rounded-2xl bg-navy-800/80 border border-slate-800">
+                            <div class="w-11 h-11 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-lg flex-shrink-0">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-400 uppercase font-semibold">Operating Hours</div>
+                                <div class="text-sm font-bold text-white">US Business Hours (EST / CST / MST / PST)</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center space-x-4 p-4 rounded-2xl bg-navy-800/80 border border-slate-800">
+                            <div class="w-11 h-11 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-lg flex-shrink-0">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-400 uppercase font-semibold">Direct Email</div>
+                                <a href="mailto:info.agentassistva@gmail.com" class="text-sm font-bold text-white hover:text-amber-400 transition-colors">info.agentassistva@gmail.com</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center space-x-4 p-4 rounded-2xl bg-navy-800/80 border border-slate-800">
+                            <div class="w-11 h-11 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-lg flex-shrink-0">
+                                <i class="fa-solid fa-globe"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-400 uppercase font-semibold">Service Coverage</div>
+                                <div class="text-sm font-bold text-white">Nationwide Across All 50 US States</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Lead Capture Form -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white text-slate-800 rounded-3xl p-8 sm:p-10 shadow-2xl">
+                        <h3 class="font-display font-bold text-2xl text-navy-900 mb-2">Request Your Virtual Assistant</h3>
+                        <p class="text-slate-500 text-sm mb-6">Fill out the form below and we will reach out within 2 business hours.</p>
+
+                        <!-- Confirmation Banner (Hidden by default) -->
+                        <div id="form-success" class="hidden mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 flex items-start gap-3">
+                            <i class="fa-solid fa-circle-check text-emerald-600 text-xl mt-0.5"></i>
+                            <div>
+                                <h4 class="font-bold text-sm">Inquiry Received!</h4>
+                                <p class="text-xs mt-1">Thank you for contacting <strong>Agentassistva</strong>. One of our team leads will review your requirements and reach out shortly.</p>
+                            </div>
+                        </div>
+
+                        <form id="lead-form" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="full-name" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Full Name *</label>
+                                    <input type="text" id="full-name" required placeholder="John Miller" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none text-sm transition-all">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Work Email *</label>
+                                    <input type="email" id="email" required placeholder="john@millerrealty.com" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none text-sm transition-all">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="role" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Your Business Role</label>
+                                <select id="role" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none text-sm bg-white transition-all">
+                                    <option value="Real Estate Agent / Team">Real Estate Agent / Team</option>
+                                    <option value="Real Estate Investor / Wholesaler">Real Estate Investor / Wholesaler</option>
+                                    <option value="Property Manager / Landlord">Property Manager / Landlord</option>
+                                    <option value="Brokerage Owner">Brokerage Owner</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="message" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Tasks & CRM Details</label>
+                                <textarea id="message" rows="3" placeholder="Tell us about your CRM, lead sources, rental portfolio, or investor goals..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none text-sm transition-all"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 px-6 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-950 font-extrabold text-base transition-all shadow-lg shadow-amber-500/20 flex items-center justify-center gap-2">
+                                <span>Schedule Free Consultation</span>
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         FOOTER
+         ===================================================================== -->
+    <footer class="bg-navy-950 text-slate-400 py-12 border-t border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center space-x-3">
+                <div class="w-9 h-9 rounded-lg bg-amber-500 flex items-center justify-center text-navy-950 font-bold text-lg">
+                    <i class="fa-solid fa-building-shield"></i>
+                </div>
+                <span class="font-display font-extrabold text-lg text-white">Agent<span class="text-amber-400">assistva</span></span>
+            </div>
+
+            <div class="text-xs sm:text-sm text-center md:text-left">
+                &copy; <span id="current-year"></span> Agentassistva. Dedicated Offshore Real Estate Virtual Assistant Agency. All rights reserved.
+            </div>
+
+            <div class="flex space-x-6 text-sm">
+                <a href="#why-us" class="hover:text-amber-400 transition-colors">Why Us</a>
+                <a href="#services" class="hover:text-amber-400 transition-colors">Services</a>
+                <a href="#pricing" class="hover:text-amber-400 transition-colors">Pricing</a>
+                <a href="#contact" class="hover:text-amber-400 transition-colors">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         INTERACTIVE JAVASCRIPT
+         ===================================================================== -->
+    <script>
+        // Set dynamic copyright year
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Mobile navigation toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Auto-select package in dropdown when clicking a Pricing CTA
+        function selectPackage(packageName) {
+            const selectEl = document.getElementById('package-select');
+            if (selectEl) {
+                selectEl.value = packageName;
+            }
+        }
+
+        // Handle contact form submission cleanly without alert()
+        const leadForm = document.getElementById('lead-form');
+        const formSuccess = document.getElementById('form-success');
+
+        leadForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            formSuccess.classList.remove('hidden');
+            leadForm.reset();
+            formSuccess.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+    </script>
 </body>
 </html>
